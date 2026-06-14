@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unify connect to the world</title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <style>
+
+* {
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0 !important;
+  scrollbar-width: none;
+}
+body {
+  overflow-y: scroll;
+  display: flex;
+  flex-direction: column;
+  --nav-padding: calc((var(---page--CH) + var(---page--CW)) / 200);
+  scroll-behavior: smooth;
+  --radius-circle: calc(100dvh + 100dvw);
+}
+.__layout {
+  display: none;
+
+}
+/* Phone / Portrait */
+@media (orientation: portrait) and (max-aspect-ratio: 2/3) {
+  .layout-phone {
+    display: contents;
+  }
+ }
+
+/* Square / Transitional */
+@media (min-aspect-ratio: 3/4) and (max-aspect-ratio: 4/3) { 
+  .layout-desktop {
+    display: contents;
+  }
+  
+}
+
+/* Widescreen / Landscape */
+@media (min-aspect-ratio: 4/3) {
+  .layout-desktop {
+    display: contents;
+  }
+  
+ }
+
+
+.nav {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--nav-padding));
+  margin: calc(var(--nav-padding));
+  
+  width: calc(100dvw - (var(--nav-padding) * 4));
+  height: 10dvh;
+  border-radius: calc(100dvh + 100dvw);
+  z-index: 999;
+  transition: 400ms;
+}
+._page-profile--active ._page-profile {
+  opacity: 1 !important;
+  transform: rotate(0deg) translate(0 , 0%) scale(1) !important;
+  }
+  ._page-profile {
+    opacity: 0;
+    transform: rotate(3deg) translate(0 , 5%) scale(0.9);
+    transition: 800ms;
+    }
+.nav--active {
+background-color: rgb(0, 81, 255);
+  }
+  
+.logo {
+  height: 10dvh;
+  width: 15dvw;
+  margin: 0 var(--nav-padding);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: brightness(0) invert(1);
+  background: url('https://i.postimg.cc/nzTqg6sB/unify-thick.png') no-repeat center ;
+  background-size: contain;
+}
+.nav .login-btn {
+  height: 8dvh;
+  width: 8dvw;
+  border-radius: calc(100dvh + 100dvw);
+  outline: none;
+  border: none;
+  
+  font-size: calc((8dvh + 8dvw) / 9);
+  margin: var(--nav-padding);
+  background-color: rgb(223, 223, 223);
+  font-weight: 700;
+  cursor: pointer;
+  color: rgb(59, 59, 59);
+  transition: 200ms;
+}
+.nav .login-btn:hover {
+  color: rgb(39, 39, 39);
+  background-color: rgb(255, 255, 255);
+  transform: scale(0.950);
+}
+.nav-contents {
+  width: calc(var(---nav--CW) - ((var(---logo--CW) + (var(--nav-padding) * 8)) + (var(---login-btn--CW) + (var(--nav-padding) * 4))));
+  height: 10dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-contents button {
+  position: relative;
+  background: transparent;
+  color: black;
+  outline: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 6dvh;
+  min-width: 10%;
+  background-color: transparent;
+  border-radius: calc(100dvh + 100dvw);
+  font-size: calc(((var(---nav-contents--CW) * 0.10) + 6dvh) / 9);
+  margin: 0 calc(2dvh + 2px);
+  padding: 0 calc(2dvh + 2px);
+  color: white;
+  transition: 400ms;
+  cursor: pointer;
+  font-weight: 700;
+}
+.nav-contents button:hover::after {
+  border-color: rgb(12, 33, 78 , 0.2);
+  background-color: rgb(12, 33, 78 , 0.2);
+  
+  }
+.nav-btn--active {
+background-color: white !important;
+color: #252525 !important;
+  }
+  .nav-btn--active::after {
+    border-color: white !important;
+  }
+  .nav-contents button:hover {
+    
+    }
+.nav-contents button::after {
+content: "";
+position: absolute;
+height: 8dvh;
+width: calc(100% + 2dvh);
+border: 2px solid transparent;
+border-radius: calc(100dvh + 100dvw);
+  transition: 400ms;
+  z-index: -1;
+}
+.nav-contents button i {
+  margin-right: 0.5ch;
+}
+.nav-contents button div {
+  
+  }
+img {
+  width: 100%;
+}
+.gradient {
+  position: relative;
+  
+  height: 100dvh;
+  width: 100%;
+  background: linear-gradient(to top, rgb(8, 42, 116), rgb(0, 81, 255));
+  display: flex;
+}
+
+.gradient::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(8, 42, 116), rgb(0, 81, 255));
+  animation: fade 1s infinite linear alternate;
+}
+
+.second-header-gradient {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100dvw;
+  display: flex;
+  background: linear-gradient(to top, rgb(8, 42, 116), rgb(8, 42, 116) 50%);
+}
+.second-header-gradient::after {
+  
+  position: absolute;
+  top: 1%;
+  left: 0%;
+  
+  background: url('https://i.makeagif.com/media/12-21-2015/UPuNC9.gif') no-repeat center;
+  height: calc(99% - 10dvh);
+  width: 100%;
+  background-size: 100% 100%;
+  opacity: 0.3;
+}
+.second-header-gradient::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50% , -50%);
+  height: 100%;
+  width: 100%;
+background: linear-gradient(to top, transparent, rgb(8, 42, 116));
+  z-index: +1;
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to   { opacity: 0.1; }
+}
+.header-computer {
+  width: 50%;
+  height: calc(100% - (var(---nav--CH) + (var(--nav-padding) * 2)));
+  
+  margin-top: calc(var(---nav--CH) + (var(--nav-padding) * 2));
+  background: url('https://i.postimg.cc/6pqwvSxN/image.png') no-repeat center;
+  background-size: contain;
+}
+.header-title {
+    width: 45%;
+  height: calc(100% - (var(---nav--CH) + (var(--nav-padding) * 2)));
+  
+  margin-top: calc(var(---nav--CH) + (var(--nav-padding) * 2));
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  color: white;
+  text-align: center;
+  --h1-fs: calc((var(---page--CH) + var(---page--CW)) / 60);
+}
+.header-title h1 {
+  
+font-size: var(--h1-fs);
+font-weight: 900;
+}
+.header-title h2 {
+  
+font-size: calc(var(--h1-fs) / 1.7);
+font-weight: 600;
+width: var(---header-title____h1--CW);
+margin-top: calc((100% - (var(---header-title____h1--CH) + var(---header-title____h1--CW))) / 5);
+}
+
+.profile-second-window {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  z-index: +1;
+}
+.profile-main-window {
+  position: relative;
+  margin-top: 20dvh;
+  width: calc(100% - (var(--nav-padding) * 2));
+  height: fit-content;
+  z-index: +1;
+  text-align: center;
+}
+
+.profile-main-window h1 {
+  font-size: calc((100dvh + 100dvw) / 50);
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  color: white;
+  letter-spacing: 2px;
+  margin-bottom: 8dvh;
+}
+.profile-main-window img {
+  width: 20%;
+  border-radius: 10px;
+  border: 2px solid rgb(206, 206, 206);
+  transition: 300ms;
+  margin: calc(1dvh + 1dvw);
+  
+}
+.profile-main-window img:nth-child(2) {
+  transform: scale(1)  rotate(3deg);
+}
+.profile-main-window img:nth-child(3) {
+  transform: scale(1)  rotate(-3deg);
+}
+.profile-main-window img:nth-child(4) {
+  transform: scale(1)  rotate(3deg);
+}
+.profile-main-window img:nth-child(5) {
+  transform: scale(1)  rotate(-3deg);
+}
+.profile-main-window img:nth-child(6) {
+  transform: scale(1)  rotate(3deg);
+}
+.profile-main-window img:nth-child(7) {
+  transform: scale(1)  rotate(-3deg);
+}
+.profile-main-window img:nth-child(8) {
+  transform: scale(1)  rotate(3deg);
+}
+.profile-main-window img:hover {
+  transform: scale(1.1) rotate(0deg);
+}
+.sign-up-section {
+  position: relative;
+
+  background: url('https://i.postimg.cc/SKBh4ysr/image.png') no-repeat;
+  width: 100dvw;
+  height: 100dvh;
+  background-size: 100%;
+  
+  }
+  
+  .sign-up-section::after {
+    position: absolute;
+    top: 0;
+    height: 50%;
+    width: 100%;
+    content: "";
+    background: linear-gradient(to top, transparent , rgb(8, 42, 116));
+    z-index: +1;
+    left: 0;
+    
+    }
+    .sign-up-section img {
+      
+    }
+
+._page-profile img {
+  transform: rotate(0deg);
+}
+.filler {
+  position: relative;
+  height: 30dvh;
+  width: 100%;
+  background: linear-gradient(to top, rgb(8, 42, 116), transparent );
+  /* background: linear-gradient(to top, rgb(8, 42, 116) , transparent); */
+transform: translate(0 , -10dvh);
+
+  }
+  .filler::after {
+    content: "";
+    height: 100%;
+    width: 100%;
+    background-color: rgb(8, 42, 116);
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    transform: translate(0 , 10dvh);
+    z-index: -1;
+    }
+    .join-container {
+      top: 0;
+      z-index: +2;
+width: 100%;
+display: flex;
+flex-direction: column;
+      position: absolute;
+      }
+      .join-container h1 {
+          color: white;
+          font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        font-size: calc((100dvh + 100dvw) / 50);
+        width: 95%;
+        align-self: center;
+        text-align: center;
+        }
+        .signup-row {
+          max-width: 98%;
+          background-color: white;
+          border: calc((100dvh + 100dvw) / 400) solid rgb(39, 39, 39);
+          border-radius: var(--radius-circle);
+          display: flex;
+          align-items: center;
+          width: fit-content;
+          align-self: center;
+          margin-top: var(--nav-padding);
+        }
+        .signup-app {
+          position: relative;
+          padding: calc((100dvh + 100dvw) / 200);
+margin-right: 0.6dvw;
+display: flex;
+align-items: center;
+        }
+        .signup-app::after {
+          content: "";
+          position: absolute;
+          left: calc(100% + 0.6dvw);
+          top: 50%;
+          transform: translate(0 , -50%);
+          height: 50%;
+          width: 0.1dvw;
+          background-color: rgb(39, 39, 39);
+        }
+        .signup-app input {
+          height: 4dvh;
+          width: 14dvw;
+          border: none;
+          outline: none;
+          font-size: calc((4dvh + 14dvw) / 14);
+        }
+        .signup-app button {
+          border: none;
+          outline: none;
+          height: 6dvh;
+          width: 7dvw;
+          border-radius: var(--radius-circle);
+          background-color: #252525;
+          color: white;
+          font-weight: 600;
+          cursor: pointer;
+          font-size: calc((6dvh + 7dvw) / 8);
+        }
+       .join-auth-btn {
+  border: none;
+          outline: none;
+          height: 6dvh;
+          min-width: 7dvw;
+          border-radius: var(--radius-circle);
+          background-color: #252525;
+          color: white;
+          font-weight: 600;
+          cursor: pointer;
+          font-size: calc((6dvh + 7dvw) / 10);
+          padding: 0 var(--nav-padding);
+          
+       }
+       .join-auth-btn-google {
+        margin-left: calc(var(--nav-padding) * 2);
+        margin-right: calc(var(--nav-padding));
+        background-color: rgb(194, 48, 11);
+      }
+      .join-auth-btn-facebook {
+  margin-right: calc(var(--nav-padding));
+  background-color: rgb(11, 106, 194);
+
+}
+.signup-app  button:hover {
+  filter: brightness(110%);
+  transform: scale(1.1);
+}
+.join-auth-btn:hover {
+
+}
+.join-auth-btn-google:hover {
+  background-color: rgb(116, 13, 13);
+}
+.join-auth-btn-facebook:hover {
+  background-color: rgb(13, 40, 116);
+}
+._page-section[data-section="SIGN"] .join-container {
+  transform: scale(0.9) rotate(-5deg) translate(0 , 25%);
+  transition: 800ms;
+  opacity: 0;
+}
+._page-join--active .join-container {
+  transform: scale(1) rotate(0deg) translate(0 , 0%) !important;
+  opacity: 1 !important;
+}
+._page-section[data-section="SIGN"]::before {
+content: "";
+height: 100dvh;
+position: absolute;
+bottom: 0;
+left: 0;
+background: linear-gradient(to top, rgb(8, 42, 116) 1% , transparent);
+width: 100%;
+}
+
+.about-section {
+  
+  height: 80dvh;
+  padding-top: 20dvh;
+  width: 100dvw;
+  background-color: rgb(8, 42, 116);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.about-section .about-section-text {
+  transform: translateY(15%)  scale(0.7);
+  transition: 800ms;
+  opacity: 0;
+}
+.about-section .about-section-image {
+  transform: scale(0.7) rotate(3deg);
+  transition: 700ms;
+  opacity: 0;
+}
+._page-about--active .about-section-text{
+transform: translateY(0)  scale(1) !important;
+opacity: 1 !important;
+}
+._page-about--active .about-section-image {
+transform: scale(1) rotate(0deg) !important;
+opacity: 1 !important;
+}
+.about-section-continue {
+   height: 80dvh;
+  flex-direction: row-reverse;
+  width: 100dvw;
+  background-color: rgb(8, 42, 116);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.about-story {
+  position: relative;
+}
+.about-story .about-section-image {
+  background: url('https://i.postimg.cc/J0ZhFZDD/download-(1).png') no-repeat center !important;
+  background-size: 100% !important;
+}
+.about-section-image {
+  background: url('https://i.postimg.cc/SRz8Vnfq/download.png') no-repeat center;
+  background-size: contain;
+  height: 100%;
+  width: 50dvw;
+  
+}
+.about-section-text {
+  height: 80%;
+  width: 40dvw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.about-section-text h1 {
+  color: white;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-size: calc((100dvw + 100dvh) / 60);
+  margin-bottom: 1dvh;
+  align-self: flex-start;
+}
+.about-section-text p {
+  color: white;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-size: calc((100dvw + 100dvh) / 130);
+  
+  
+}
+.about-story::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: calc((100dvh + 100dvw) / 20);
+  width: calc((100dvh + 100dvw) / 20);
+  background-color: rgb(13, 40, 116);
+  left: 25%;
+  
+  transform: rotate(45deg) translate(-25% , 95%);
+}
+.about-story {
+  overflow: visible !important;
+}
+.contact-section {
+  min-height: 80dvh;
+  width: 100dvw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: 700ms;
+  transform: rotate(3deg)  scale(0.7);
+  opacity: 0.5;
+}
+._page-contact--active {
+transform: rotate(0deg)  scale(1) !important;
+  opacity: 1 !important;
+}
+.contact-heading {
+  color: rgb(13, 40, 116);
+  margin: calc(var(--nav-padding) * 2) 0;
+  font-size: calc((100dvh + 100dvw) / 60);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+.contact-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  max-height: 150dvh;
+  overflow-y: scroll;
+  justify-content: center;
+}
+.contact-social {
+  user-select: none;
+  width: 20dvw;
+  height: fit-content;
+border:  solid rgb(13, 40, 116);
+border-radius: 8px;
+background-color: rgb(13, 40, 116);
+text-align: center;
+color: white;
+text-decoration: none;
+border-width: calc(var(--nav-padding) / 2);
+transition: 200ms;
+margin: var(--nav-padding);
+}
+
+.contact-container a:nth-child(1) {
+  transform: rotate(3deg) scale(0.9);
+}
+.contact-container a:nth-child(2) {
+  transform: rotate(-3deg) scale(0.9);
+}
+.contact-container a:nth-child(3) {
+  transform: rotate(3deg) scale(0.9);
+}
+.contact-container a:nth-child(4) {
+  transform: rotate(-3deg) scale(0.9);
+}
+.contact-container a:nth-child(5) {
+  transform: rotate(3deg) scale(0.9);
+}
+.contact-container a:nth-child(6) {
+  transform: rotate(-3deg) scale(0.9);
+}
+.contact-container a:nth-child(7) {
+  transform: rotate(3deg) scale(0.9);
+}
+.contact-social:hover {
+  transform: rotate(0deg) scale(1) !important;
+  background-color: rgb(0, 81, 255);
+  border-color: rgb(0, 81, 255);
+}
+.contact-social img {
+  width: 100%;
+  border-radius: 8px;
+}
+.contact-social span {
+  font-weight: 600;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-size: calc(var(--nav-padding) * 2);
+  width: 100%;
+  overflow-y: scroll;
+  max-height: 10dvh;
+  display: inline-block;
+}
+.contact-discord:hover {
+  background-color: #7388d9 !important;
+  border-color: #7388d9 !important;
+}
+.contact-insta:hover {
+  --color: rgb(206, 43, 136);
+  background-color: var(--color) !important;
+  border-color: var(--color) !important;
+}
+.contact-x:hover {
+  --color: rgb(0, 0, 0);
+  background-color: var(--color) !important;
+  border-color: var(--color) !important;
+}
+.contact-linked:hover {
+  --color: rgb(1, 101, 161);
+  background-color: var(--color) !important;
+  border-color: var(--color) !important;
+}
+.contact-youtube:hover {
+  --color: rgb(209, 34, 31);
+  background-color: var(--color) !important;
+  border-color: var(--color) !important;
+}
+.contact-reddit:hover {
+  --color: rgb(255, 69, 0);
+  background-color: var(--color) !important;
+  border-color: var(--color) !important;
+}
+.contact-pin:hover {
+  color: rgb(255, 16, 43);
+  background-color: white !important;
+  border-color: rgb(255, 16, 43) !important;
+}
+.page-end {
+  margin-top: 10dvh;
+  height: 80dvh;
+  width: 100dvw;
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.page-end-heading {
+  font-size: calc((100dvh + 100dvw) / 60);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+color: rgb(37, 37, 37);
+}
+.footer {
+  min-height: calc(70dvh - var(---page-end-heading--CH));
+  width: 100%;
+  margin-top: 9dvh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgb(48, 48, 48);
+}
+.footer-end {
+  display: flex;
+  background-color: rgb(32, 32, 32);
+  width: 98dvw;
+  padding: 0 1dvw;
+  min-height: 5dvh;
+  font-size: calc((5dvh + 100dvw) / 100);
+  align-items: center;
+  color: rgb(133, 133, 133);
+  justify-content: flex-start;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+.footer-end span {
+  margin: 0 1dvw;
+}
+.footer-logo {
+  width: 25dvw;
+  height: 100%;
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  filter: brightness(0) invert(1);
+}
+.footer-logo img {
+  width: 70%;
+  max-height: 100%;
+}
+.footer-logo h1 {
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  color: white;
+  font-size: calc((20dvw + var(---footer-logo--CH)) / 9);
+}
+.footer-container {
+  width: calc(75dvw - var(--nav-padding));
+  margin-right: var(--nav-padding);
+  
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  justify-content: flex-start;
+}
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: var(--nav-padding) calc(var(--nav-padding) * 2);
+}
+.footer-content h1 {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  color: rgb(238, 238, 238);
+  border-bottom: 2px solid rgb(238, 238, 238);
+  width: calc(100% - var(--nav-padding));
+  padding: var(--nav-padding);
+  font-size: calc((var(--nav-padding) * 2) );
+}
+.footer-content a  {
+  text-decoration: none;
+  color: rgb(204, 204, 204);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+font-size: calc((var(--nav-padding) * 1.4) );
+padding: calc(var(--nav-padding) / 2);
+margin: calc(var(--nav-padding) / 2);
+width: 100%;
+border-radius: 5px;
+}
+.footer-content a:hover {
+  color: white;
+  background-color: rgb(46, 46, 46);
+}
+  </style>
+</head>
+<body class="page" id="page">
+  <section class="__layout layout-desktop">
+
+  
+  <section class="nav _nav">
+    <section class="logo">
+    </section>
+    <section class="nav-contents">
+      <button class="nav-btn _section-link" data-section="HOME">
+      <div>
+      <i class="fa-solid fa-home"></i> <span>Home</span>  
+      </div>
+      </button>
+      <button class="nav-btn _section-link " data-section="PROFILE">
+      <div>
+      <i class="fa-solid fa-user"></i> <span>Profile</span>  
+      </div>
+      </button>
+      <button class="nav-btn _section-link " data-section="SIGN">
+      <div>
+      <i class="fa-solid fa-right-to-bracket"></i> <span>Join us</span>  
+      </div>
+      </button>
+      <button class="nav-btn _section-link " data-section="ABOUT">
+      <div>
+      <i class="fa-solid fa-building"></i> <span>About us</span>  
+      </div>
+      </button>
+      <button class="nav-btn _section-link " data-section="CONTACT">
+      <div>
+      <i class="fa-solid fa-headset"></i> <span>Contact us</span>  
+      </div>
+      </button>
+    </section>
+    <button class="login-btn">Login</button>
+  </section>
+
+  <section class="gradient _page-section" data-section="HOME">
+    <section class="header-title">
+      <h1>FIND YOUR FRIENDS <br> CHAT WITH THEM <br> AND UNIFY YOUR WORLD</h1>
+<h2>Send friend requests, express yourself with a custom profile, and stay connected with the people who matter most</h2>
+    </section>
+    <section class="header-computer">
+
+    </section>
+  </section>
+  <section class="second-header-gradient _page-section" data-section="PROFILE">
+<section class="profile-main-window _page-profile">
+<h1 >CUSTOMIZE YOUR PROFILE YOUR WAY</h1>
+<img src="https://i.postimg.cc/nhksQQ8h/image.png" alt="" srcset="">
+<img src="https://i.postimg.cc/c18wKRXs/Screenshot-2026-06-14-152509.png" alt="" srcset="">
+<img src="https://i.postimg.cc/9XqZ4dJm/Screenshot-2026-06-14-152805.png" alt="" srcset="">
+<img src="https://i.postimg.cc/0QhSWj21/Screenshot-2026-06-14-153107.png" alt="" srcset="">
+<img src="https://i.postimg.cc/7PT0C3mP/Screenshot-2026-06-14-152249.png" alt="" srcset="">
+<img src="https://i.postimg.cc/6pZbhtWv/Screenshot-2026-06-11-121019.png" alt="" srcset="">
+<img src="https://i.postimg.cc/g2htKmzR/Screenshot-2026-06-11-121138.png" alt="" srcset="">
+</section>
+
+
+  </section>
+  <section class="filler"></section>
+  <section class="sign-up-section _page-section" data-section="SIGN">
+<section class="join-container">
+<h1>Join us</h1>
+<section class="signup-row">
+  <section class="signup-app">
+    <input type="text" placeholder="Name" id="">
+    <button>Sign up</button>
+  </section>
+  <button class="join-auth-btn join-auth-btn-google">
+    <i class="fa-brands fa-google"></i>
+    <span>Sign up with google</span>
+  </button>
+  <button class="join-auth-btn join-auth-btn-facebook">
+    <i class="fa-brands fa-facebook"></i>
+   <span> Sign up with facebook </span>
+  </button>
+</section>
+</section>
+  </section>
+  <section class="_page-section about-section " data-section="ABOUT">
+     <section class="about-section-text">
+      <h1><i class="fa-solid fa-building"></i> <span>About us</span></h1>
+      <p>
+        Unify began with a simple idea: messaging should feel personal.
+<br>
+<br>
+Created by Vancof, Unify started as a small project focused on making conversations simple, fast, and enjoyable. While many messaging platforms became crowded with features, Unify took a different approach—focusing on what matters most: talking to the people you care about.
+<br> <br>
+From day one, the goal was to create a space where users could express themselves through customizable profiles while enjoying a clean and reliable messaging experience. Every detail, from the interface to the personalization options, was designed to make each account feel unique.
+<br> <br>
+Today, Unify continues to grow around the same philosophy that inspired its creation. Simple conversations, meaningful connections, and the freedom to make your profile truly your own. Because great communication doesn't need to be complicated—it just needs to bring people together.
+
+      </p>
+    </section>
+    <section class="about-section-image">
+      
+    </section>
+   
+  </section>
+  <section class="_page-section about-section-continue about-story ">
+     <section class="about-section-text">
+      <h1><i class="fa-solid fa-book-open"></i> <span>Our story</span></h1>
+      <p>
+       Every great conversation starts with a message.
+<br>
+<br>
+The idea for Unify came from a simple observation by Vancof: messaging apps were becoming increasingly complex, filled with features that often distracted from the conversation itself. What should have been a simple way to connect with others felt cluttered and impersonal.
+<br>
+<br>
+Wanting something different, Vancof began working on a platform built around simplicity. The goal wasn't to reinvent messaging, but to refine it—creating a place where conversations felt natural and users could express themselves through customizable profiles and identities.
+<br>
+<br>
+What started as a small side project gradually evolved into Unify. With each update, the focus remained the same: make communication effortless, keep the experience clean, and give users the freedom to make their profile their own.
+<br>
+<br>
+Today, Unify stands as the result of that vision—a messaging platform designed for people who value simple conversations and meaningful self-expression.
+
+      </p>
+    </section>
+    <section class="about-section-image">
+      
+    </section>
+   
+  </section>
+  <section class="_page-section contact-section" data-section="CONTACT">
+    <h1 class="contact-heading"><i class="fa-solid fa-headset"></i> <span>Contact us</span></h1>
+    <section class="contact-container">
+      <a href="" class="contact-social contact-discord">
+        <img src="https://wallpapers.com/images/featured/discord-2yf3soo8o238y21k.jpg" alt="">
+        <span>
+          Discord
+        </span>
+      </a>
+      <a href="" class="contact-social contact-insta">
+        <img src="https://wallpapercat.com/w/full/7/f/2/752177-3840x2160-desktop-4k-instagram-logo-wallpaper-photo.jpg" alt="">
+        <span>
+          Instagram
+        </span>
+      </a>
+      <a href="" class="contact-social contact-x">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHfNt8jyxmCvlql48ciyCKsa8ww-pvyJ3XsKiPIwgnb3HEBg8gGw7Vh3o&s=10" alt="">
+        <span>
+          X (Twitter)
+        </span>
+      </a>
+      <a href="" class="contact-social contact-linked">
+        <img src="https://wallpapers.com/images/featured/linkedin-background-mf7326vgxuzuif8l.jpg" alt="">
+        <span>
+          Linked In
+        </span>
+      </a>
+      <a href="" class="contact-social contact-youtube">
+        <img src="https://wallpapers.com/images/hd/red-youtube-background-34ycn949dz42yg4c.jpg" alt="">
+        <span>
+          Youtube
+        </span>
+      </a>
+      <a href="" class="contact-social contact-reddit">
+        <img src="https://assets.designhill.com/design-blog/wp-content/uploads/2023/12/6.jpg" alt="">
+        <span>
+          Reddit
+        </span>
+      </a>
+      <a href="" class="contact-social contact-pin">
+        <img src="https://assets.turbologo.com/blog/en/2021/11/14085702/Pinterest-Logo-2016-1.png" alt="">
+        <span>
+          Pinterest
+        </span>
+      </a>
+    </section>
+  </section>
+
+  <section class="page-end">
+    <h1 class="page-end-heading">That's everything on this page</h1>
+    <section class="footer">
+      <section class="footer-logo">
+        <img src="https://i.postimg.cc/bNkvrbRk/unifveri.png" alt="" srcset="">
+      </section>
+      <section class="footer-container">
+
+      
+      <section class="footer-content">
+        <h1>Products</h1>
+        <a href="">Features</a>
+        <a href="">Download</a>
+        <a href="">Updates</a>
+        <a href="">Changelog</a>
+        <a href="">Roadmap</a>
+      </section>
+      <section class="footer-content">
+        <h1>Support</h1>
+        <a href="">Help center</a>
+        <a href="">Contact</a>
+        <a href="">Report a bug</a>
+        <a href="">Status</a>
+        <a href="">FAQ</a>
+      </section>
+      <section class="footer-content">
+        <h1>Community</h1>
+        <a href="">Blog</a>
+        <a href="">Discord</a>
+        <a href="">Feedback</a>
+        <a href="">Suggestion</a>
+        <a href="">Community Guidelines</a>
+      </section>
+      <section class="footer-content">
+        <h1>Legal</h1>
+        <a href="">Privacy Policy</a>
+        <a href="">Terms of Service</a>
+        <a href="">Cookie Policy</a>
+        <a href="">Data Request</a>
+        <a href="">Safety Center</a>
+      </section>
+      <section class="footer-content">
+        <h1>Company</h1>
+        <a href="">About us</a>
+        <a href="">Careers</a>
+        <a href="">Press Kit</a>
+        <a href="">Partners</a>
+        <a href="">Brand Assets</a>
+      </section>
+      <section class="footer-content">
+        <h1>Resources</h1>
+        <a href="">Developers</a>
+        <a href="">API Documentation</a>
+        <a href="">Tutorials</a>
+        <a href="">Release Notes</a>
+        <a href="">Security</a>
+      </section>
+      </section>
+    </section>
+    <section class="footer-end">
+  <span>
+UNIFY — Connect, chat, and stay together.
+  </span>
+<span>
+
+© 2026 UNIFY. All rights reserved.
+</span>
+    </section>
+  </section>
+
+</section>
+<section class="__layout layout-phone">
+  <section class="phone-nav _nav">
+
+  </section>
+</section>
+
+    <script>
+            let urlArray = [];
+let urls = document.currentScript.dataset.css;
+if (urls)
+  urlArray = [...urls.matchAll(/\[([^\]]+)\]/g)].map(match => match[1]);
+let isSeperationArchitecture;
+if (!document.currentScript.dataset.sepration || document.currentScript.dataset.sepration == "false")
+  isSeperationArchitecture = false;
+else if (document.currentScript.dataset.sepration && document.currentScript.dataset.sepration == "true")
+  isSeperationArchitecture = getCurrentDevice() == null ? false : true;
+const specialVarsMapIndex = new Map();
+const specialVarsMap = [];
+function removePseudoClasses(selector) {
+  return selector.replace(/:{1,2}[a-zA-Z-]+/g, '');
+}
+function addSpecialVar(obj) {
+  const index = specialVarsMapIndex.get(obj.varName);
+  if (index !== undefined) {
+    specialVarsMap[index] = obj;
+    return;
+  }
+  specialVarsMapIndex.set(obj.varName, specialVarsMap.length);
+  specialVarsMap.push(obj)
+}
+let updatingVars = false;
+async function fetchAllExternalCSS(links) {
+  let allCSS = '';
+  for (const link of links) {
+    try {
+      const response = await fetch(link);
+      if (!response.ok) throw new Error(`Failed to fetch ${link}`);
+      const cssText = await response.text();
+      allCSS += cssText + '\n';
+    } catch (err) {
+      console.error(err);
+    }
+  }
+  return allCSS;
+}
+function setupSpecialVarsInternal() {
+  for (const sheet of document.styleSheets) {
+    try {
+      for (const rule of sheet.cssRules) {
+        processRule(rule);
+      }
+    } catch { }
+  }
+}
+async function setupSpecialVarsExternal() {
+  let css = await fetchAllExternalCSS(urlArray);
+  let stylesheet = new CSSStyleSheet();
+  stylesheet.replaceSync(css);
+  for (const rule of stylesheet.cssRules) {
+    processRule(rule);
+  }
+}
+function processRule(rule) {
+  if (rule.type === CSSRule.STYLE_RULE && !rule.selectorText.includes(":root")) {
+    const css = rule.style.cssText;
+    if (rule.selectorText == "title") {
+      titleRule = rule;
+    }
+    css.split(";").forEach(decl => {
+      const [prop, val] = decl.split(":");
+      if (!prop || !val) return;
+      extractVarsFromValue(val, rule.selectorText);
+    });
+  }
+  else if (rule.type === CSSRule.KEYFRAMES_RULE) {
+    for (const kf of rule.cssRules) {
+      if (kf.type === CSSRule.KEYFRAME_RULE && kf.style) {
+        for (let i = 0; i < kf.style.length; i++) {
+          const value = kf.style.getPropertyValue(kf.style[i]);
+          extractVarsFromValue(value);
+        }
+      }
+    }
+  }
+  else if (rule.cssRules && rule.cssRules.length) {
+    for (const subRule of rule.cssRules) {
+      processRule(subRule);
+    }
+  }
+}
+function extractVarsFromValueNonFallBack(value, selector) {
+  if (!value) return;
+  let match;
+  const regex = /var\(\s*(---[^\s,()]+)\s*(?:,\s*((?:[^()]|\([^()]*\))*))?\)/g;
+  while ((match = regex.exec(value)) !== null) {
+    const varName = match[1];
+    const body = varName.slice(3);
+    const idx = body.lastIndexOf("--");
+    if (idx === -1) continue;
+    const elementName = body.slice(0, idx);
+    const property = body.slice(idx + 2);
+    specialVarsMap.push({ varName, elementName, property, selector });
+  }
+}
+function extractVarCalls(value) {
+  const results = [];
+  let pos = 0;
+  while (true) {
+    const start = value.indexOf("var(", pos);
+    if (start === -1) break;
+    let i = start + 4;
+    let depth = 1;
+    for (; i < value.length; i++) {
+      if (value[i] === "(") depth++;
+      else if (value[i] === ")") {
+        depth--;
+        if (depth === 0) break;
+      }
+    }
+    const inside = value.slice(start + 4, i); 
+    let comma = -1;
+    let d = 0;
+    for (let k = 0; k < inside.length; k++) {
+      const ch = inside[k];
+      if (ch === "(") d++;
+      else if (ch === ")") d--;
+      else if (ch === "," && d === 0) {
+        comma = k;
+        break;
+      }
+    }
+    const varName = (comma === -1 ? inside : inside.slice(0, comma)).trim();
+    const fallback = (comma === -1 ? null : inside.slice(comma + 1).trim());
+    results.push({ varName, fallback });
+    pos = i + 1;
+  }
+  return results;
+}
+function extractVarsFromValue(value, selector) {
+  if (!value) return;
+  let varsResult = extractVarCalls(value);
+  for (varR of varsResult) {
+    const fallback = varR.fallback;
+    const varName = varR.varName;
+    const body = varName.slice(3);
+    const idx = body.indexOf("--");
+    if (idx === -1) continue;
+    const elementName = body.slice(0, idx);
+    const property = body.slice(idx + 2);
+    addSpecialVar({ varName, elementName, property, selector, fallback })
+  }
+}
+function updateVariables() {
+  if (updatingVars) return;
+  updatingVars = true;
+  if (isSeperationArchitecture) {
+    for (const entry of specialVarsMap) {
+      let rEl = resolveElement(entry.elementName, true);
+      if (!rEl && document.body.classList.contains(entry.elementName))
+        rEl = document.body;
+      else if (!rEl) {
+        continue;
+      }
+      if (!rEl && entry.fallback) {
+        const regex = /var\(\s*(---[a-zA-Z0-9_-]+)\s*(?:,[^)]+)?\)/g;
+        const result = [...entry.fallback.matchAll(regex)].map(m => m[1]);
+        for (let index = 0; index < result.length; index++) {
+          const variable = result[index];
+          const body = variable.slice(3);
+          const idx = body.lastIndexOf("--");
+          if (idx === -1) continue;
+          const elementName = body.slice(0, idx);
+          const property = body.slice(idx + 2);
+          let selector = entry.selector;
+          let varName = variable;
+          let elem = resolveElement(elementName, true)
+          if (!elem && document.body.classList.contains(elementName))
+            elem = document.body
+          else if (!elem)
+            elem = resolveElement(elementName)
+          const rElemVal = resolveComputedValue(elem, property);
+          if (!elem) continue;
+          if (rElemVal != null) document.documentElement.style.setProperty(variable, rElemVal);
+          addSpecialVar({ varName, elementName, property, selector })
+        }
+        continue;
+      }
+      const rVal = resolveComputedValue(rEl, entry.property);
+      if (entry._last === rVal) continue;
+      if (rVal != null) {
+        document.documentElement.style.setProperty(entry.varName, rVal);
+        entry._last = rVal;
+      }
+    }
+  }
+  else {
+    for (const entry of specialVarsMap) {
+      let rEl = resolveElement(entry.elementName);
+      if (!rEl && entry.fallback) {
+        const regex = /var\(\s*(---[a-zA-Z0-9_-]+)\s*(?:,[^)]+)?\)/g;
+        const result = [...entry.fallback.matchAll(regex)].map(m => m[1]);
+        for (let index = 0; index < result.length; index++) {
+          const variable = result[index];
+          const body = variable.slice(3);
+          const idx = body.lastIndexOf("--");
+          if (idx === -1) continue;
+          const elementName = body.slice(0, idx);
+          const property = body.slice(idx + 2);
+          let selector = entry.selector;
+          let varName = variable;
+          const elem = resolveElement(elementName)
+          const rElemVal = resolveComputedValue(elem, property);
+          if (!elem) continue;
+          if (rElemVal != null) document.documentElement.style.setProperty(variable, rElemVal);
+          document.documentElement.style.setProperty(varName, rElemVal);
+          addSpecialVar({ varName, elementName, property, selector })
+        }
+        continue;
+      }
+      const rVal = resolveComputedValue(rEl, entry.property);
+      if (!rEl) continue;
+      if (rVal != null) document.documentElement.style.setProperty(entry.varName, rVal);
+    }
+  }
+  updatingVars = false;
+}
+function resolveElement(name, currentDeviceSelector = false) {
+  if (!name) return null; let firstElMode = "class";
+  if (name.startsWith("___")) { firstElMode = "tag"; name = name.slice(3); }
+  else if (name.startsWith("____")) { firstElMode = "id"; name = name.slice(4); }
+  const parts = []; let current = "";
+  let mode = null;
+  for (let i = 0; i < name.length;) {
+    if (name.startsWith("_____", i)) {
+      if (current)
+        parts.push({ mode, value: current });
+      mode = "id";
+      current = "";
+      i += 5;
+    }
+    else if (name.startsWith("____", i)) {
+      if (current)
+        parts.push({ mode, value: current });
+      mode = "tag";
+      current = "";
+      i += 4;
+    }
+    else if (name.startsWith("___", i)) {
+      if (current)
+        parts.push({ mode, value: current });
+      mode = "class";
+      current = "";
+      i += 3;
+    }
+    else { current += name[i++]; }
+  } if (current)
+    parts.push({ mode, value: current });
+  if (!parts.length)
+    return null;
+  const first = parts.shift();
+  let el;
+  if (!currentDeviceSelector) {
+    switch (firstElMode) {
+      case "tag": el = document.querySelector(first.value);
+        break;
+      case "id":
+        el = document.querySelector("#" + first.value);
+        break;
+      case "class": el = document.querySelector("." + first.value);
+        break;
+    }
+  }
+  else {
+    let currentDevice = getCurrentDeviceElement();
+    switch (firstElMode) {
+      case "tag": el = currentDevice.querySelector(first.value);
+        break; case "id": el = currentDevice.querySelector("#" + first.value);
+        break; case "class": el = currentDevice.querySelector("." + first.value);
+        break;
+    }
+  }
+  if (!el)
+    return null;
+  for (const p of parts) {
+    if (!p.value) continue;
+    const selectors = {
+      class: "." + p.value,
+      tag: p.value,
+      id: "#" + p.value
+    };
+    let sel;
+    if (p.mode === "class") {
+      sel = selectors.class;
+    } else if (p.mode === "tag") {
+      sel = selectors.tag;
+    } else {
+      sel = selectors.id;
+    }
+    let next = el.querySelector(sel);
+    if (!next) {
+      if (p.mode === "class") {
+        next = el.querySelector(selectors.tag);
+        if (!next) next = el.querySelector(selectors.id);
+      } else if (p.mode === "tag") {
+        next = el.querySelector(selectors.id);
+      }
+    }
+    if (!next) return null;
+    el = next;
+  }
+  return el;
+}
+function resolveComputedValue(el, prop) {
+  if (!el) return null;
+  switch (prop) {
+    case "CRH": return el.getBoundingClientRect().height + "px";
+    case "CRW": return el.getBoundingClientRect().width + "px";
+    case "CRT": return el.getBoundingClientRect().top + "px";
+    case "CRB": return el.getBoundingClientRect().bottom + "px";
+    case "CRX": return el.getBoundingClientRect().x + "px";
+    case "CRY": return el.getBoundingClientRect().y + "px";
+    case "CRR": return el.getBoundingClientRect().right + "px";
+    case "CRL": return el.getBoundingClientRect().left + "px";
+    case "CH": return el.clientHeight + "px";
+    case "CW": return el.clientWidth + "px";
+    case "CT": return el.clientTop + "px";
+    case "CL": return el.clientLeft + "px";
+    case "SH": return el.scrollHeight + "px";
+    case "SW": return el.scrollWidth + "px";
+    case "ST": return el.scrollTop + "px";
+    case "SL": return el.scrollLeft + "px";
+    case "OH": return el.offsetHeight + "px";
+    case "OW": return el.offsetWidth + "px";
+    case "OT": return el.offsetTop + "px";
+    case "OL": return el.offsetLeft + "px";
+  }
+  const cs = getComputedStyle(el);
+  let val = cs.getPropertyValue(prop);
+  if (val && val.trim()) return val.trim();
+  const camel = prop.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+  val = cs[camel];
+  if (val && String(val).trim()) return String(val).trim();
+  switch (prop) {
+    case "padding": return cs.padding;
+    case "margin": return cs.marginTop;
+    case "border-width":
+    case "border": return cs.borderTopWidth;
+  }
+  return null;
+}
+let scheduled = false;
+function scheduleUpdateVariables() {
+  if (scheduled) return;
+  scheduled = true;
+  requestAnimationFrame(() => {
+    scheduled = false;
+    updateVariables();
+  });
+}
+const observer = new MutationObserver(scheduleUpdateVariables);
+let domResizeObserver = new ResizeObserver(scheduleUpdateVariables);
+let setupDone = false;
+async function initalSetup() {
+  if (urlArray.length <= 0) {
+    setupSpecialVarsInternal();
+  } else {
+    await setupSpecialVarsExternal();
+  }
+  setupDone = true;
+}
+function attachObservers() {
+  observer.observe(target, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["style", "class"]
+  });
+  domResizeObserver.observe(document.documentElement);
+  window.addEventListener("orientationchange", scheduleUpdateVariables);
+  if (document.fonts) {
+    document.fonts.ready.then(scheduleUpdateVariables);
+    document.fonts.addEventListener("loadingdone", scheduleUpdateVariables);
+  }
+}
+window.addEventListener("load", async () => {
+  document.body.style.height = window.innerHeight + "px";
+  await initalSetup();
+  attachObservers();
+});
+window.addEventListener("load", () => {
+  document.body.style.height = window.innerHeight + "px";
+  if (urlArray.length <= 0) {
+    setupSpecialVarsInternal();
+  }
+  else {
+    setupSpecialVarsExternal().then(() => {
+    });
+  }
+  observer.observe(target, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["style", "class"],
+    attributeOldValue: true,
+  });
+  if (document.fonts) {
+    document.fonts.ready.then(scheduleUpdateVariables);
+  }
+  domResizeObserver.observe(document.documentElement);
+  window.addEventListener("orientationchange", scheduleUpdateVariables)
+  if (document.fonts)
+    document.fonts.addEventListener("loadingdone", scheduleUpdateVariables);
+});
+window.addEventListener("resize", () => {
+  document.body.style.height = window.innerHeight + "px";
+  scheduleUpdateVariables();
+})
+function getCurrentDevice() {
+  let lays = document.querySelectorAll(".\\@page-layout")
+  for (let index = 0; index < lays.length; index++) {
+    const lay = lays[index];
+    if (getComputedStyle(lay).display == "contents") {
+      return lay.getAttribute("data-layout");
+    }
+  }
+  return null;
+}
+function getCurrentDeviceElement() {
+  let lays = document.querySelectorAll(".\\@page-layout")
+  for (let index = 0; index < lays.length; index++) {
+    const lay = lays[index];
+    if (getComputedStyle(lay).display == "contents") {
+      return lay
+    }
+  }
+  return null;
+}
+function parseCss(cssText) {
+  const blockRegex = /([^{]+)\{([^}]+)\}/g;
+  const propRegex = /([\w-]+)\s*:\s*([^;]+);?/g;
+  let blockMatch;
+  while ((blockMatch = blockRegex.exec(cssText)) !== null) {
+    const selector = blockMatch[1].trim();
+    const block = blockMatch[2].trim();
+    let propMatch;
+    while ((propMatch = propRegex.exec(block)) !== null) {
+      const propValue = propMatch[2].trim();
+      if (propValue.includes("var(---")) {
+        let engineMatch;
+        const regexPattern = /var\((---[^),\s]+)/g;
+        while ((engineMatch = regexPattern.exec(propValue)) !== null) {
+          console.log(engineMatch[1])
+          const varName = engineMatch[1];
+          const body = varName.slice(3);
+          const idx = body.lastIndexOf("--");
+          if (idx === -1) continue;
+          const elementName = body.slice(0, idx);
+          const property = body.slice(idx + 2);
+          let metaData = document.documentElement.style.getPropertyValue("----meta");
+          let currentDevice = getCurrentDevice();
+          const escaped = varName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          const regex = new RegExp(`<---${escaped}>([^<]*)<>`);
+          const match = metaData.match(regex);
+          const propDevice = match ? match[1] : null;
+          if (propDevice == currentDevice) {
+
+            const el = resolveElement(elementName);
+            if (!el) continue;
+            const val = resolveComputedValue(el, property);
+            if (val != null) document.documentElement.style.setProperty(varName, val);
+          }
+          const el = resolveElement(elementName);
+          if (!el) continue;
+          const val = resolveComputedValue(el, property);
+          if (val != null) document.documentElement.style.setProperty(varName, val);
+          specialVarsMap.push({ varName, elementName, property, selector });
+        }
+      }
+    }
+  }
+}
+const target = document.body;
+
+window.addEventListener("load", async () => {
+  document.body.style.height = window.innerHeight + "px";
+  await initalSetup();
+  attachObservers();
+  scheduleUpdateVariables(); // Force initial update
+});
+
+// Consolidated resize handler with double-check
+let resizeTimeout;
+function handleResize() {
+  document.body.style.height = window.innerHeight + "px";
+  
+  // Immediate update for instant feedback
+  scheduleUpdateVariables();
+  
+  // Clear previous timeout
+  clearTimeout(resizeTimeout);
+  
+  // Only do the "double-check" update after resizing stops
+  resizeTimeout = setTimeout(() => {
+    scheduleUpdateVariables();
+  }, 100);
+}
+
+window.addEventListener("resize", handleResize);
+
+// Catch fullscreen events (F11)
+document.addEventListener("fullscreenchange", handleResize);
+document.addEventListener("webkitfullscreenchange", handleResize);
+document.addEventListener("mozfullscreenchange", handleResize);
+document.addEventListener("MSFullscreenChange", handleResize);
+
+// Visual viewport for additional coverage
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", handleResize);
+}
+
+// Also watch for window state changes
+window.addEventListener("focus", () => {
+  setTimeout(scheduleUpdateVariables, 100);
+});
+    </script>
+    <script src="./js/landingpage.js"></script>
+</body>
+</html>
