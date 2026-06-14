@@ -1549,6 +1549,335 @@ if (window.visualViewport) {
 window.addEventListener("focus", () => {
   setTimeout(scheduleUpdateVariables, 100);
 });
+      
+let sections = {
+    "profile": "PROFILE",
+    "home": "HOME",
+    "join": "SIGN",
+    "about": "ABOUT",
+    "contact": "CONTACT"
+
+}
+function scrollToSection(element) {
+        let homeHeight = getResult(document.querySelectorAll("._page-section[data-section='HOME']") , n => n.clientHeight)[0] + 1;
+    let profileHeight = getResult(document.querySelectorAll("._page-section[data-section='PROFILE']") , n => n.clientHeight)[0];
+    let joinHeight = getResult(document.querySelectorAll("._page-section[data-section='SIGN']") , n => n.clientHeight)[0];
+    let aboutHeight = getResult(document.querySelectorAll("._page-section[data-section='ABOUT']") , n => n.clientHeight)[0] * 2;
+    let contactHeight = getResult(document.querySelectorAll("._page-section[data-section='CONTACT']") , n => n.clientHeight)[0];
+
+    let sectionName = element.getAttribute("data-section");
+   let section = document.querySelector(`._page-section[data-section='${sectionName}'`);
+   if (section != null) {
+   if (sectionName == sections.home)
+       window.scrollTo({
+        behavior: "smooth",
+        left: 0,
+        top: 0
+    });
+    else if (sectionName == sections.profile) {
+           window.scrollTo({
+        behavior: "smooth",
+        left: 0,
+        top: homeHeight
+    });
+    }
+    else if (sectionName == sections.join) {
+        window.scrollTo({
+        behavior: "smooth",
+        left: 0,
+        top: homeHeight + profileHeight
+    });
+    }
+    else if (sectionName == sections.about) {
+           window.scrollTo({
+        behavior: "smooth",
+        left: 0,
+        top: homeHeight + profileHeight + (joinHeight + (joinHeight / 3)) 
+    });
+    }
+    
+    else if (sectionName == sections.contact) {
+           window.scrollTo({
+        behavior: "smooth",
+        left: 0,
+        top: homeHeight + profileHeight + (aboutHeight * 1.450) 
+    });
+    }
+    
+    
+   }
+}
+window.addEventListener("click" , (e) => {
+    let target = e.target;
+    if (target.classList.contains("_section-link") || target.closest("._section-link")) {
+        scrollToSection(target.classList.contains("_section-link") ? target : target.closest("._section-link"))
+    }
+})
+function getResult(elements, operation) {
+    let result = [];
+
+    elements.forEach(ele => {
+        result.push(operation(ele));
+    });
+let unique = [...new Set(result)];
+    return unique;
+}
+window.addEventListener("scroll" , (e) => {
+    let homeHeight = getResult(document.querySelectorAll("._page-section[data-section='HOME']") , n => n.clientHeight)[0];
+    let profileHeight = getResult(document.querySelectorAll("._page-section[data-section='PROFILE']") , n => n.clientHeight)[0];
+    let joinHeight = getResult(document.querySelectorAll("._page-section[data-section='SIGN']") , n => n.clientHeight)[0];
+    let aboutHeight = getResult(document.querySelectorAll("._page-section[data-section='ABOUT']") , n => n.clientHeight)[0] * 2;
+    let contactHeight = getResult(document.querySelectorAll("._page-section[data-section='CONTACT']") , n => n.clientHeight)[0];
+
+
+    if (window.scrollY > getResult(document.querySelectorAll(".nav") , n => n.clientHeight)[0]) {
+        document.querySelectorAll("._nav").forEach(ele => ele.classList.add("nav--active"))
+    }
+    if (window.scrollY < getResult(document.querySelectorAll(".nav") , n => n.clientHeight)[0]) {
+        
+        document.querySelectorAll("._nav").forEach(ele => ele.classList.remove("nav--active"))
+    }
+    if (window.scrollY < homeHeight) {
+      activeSection(sections.home)
+}
+
+if (window.scrollY > homeHeight && window.scrollY < (homeHeight + profileHeight)) {
+activeSection(sections.profile)   
+}
+if (window.scrollY > (homeHeight + profileHeight) && window.scrollY < (homeHeight + profileHeight + joinHeight)) {
+    activeSection(sections.join)
+}
+if (window.scrollY > (homeHeight + profileHeight + joinHeight) && window.scrollY < (homeHeight + profileHeight + joinHeight + aboutHeight)) {
+
+activeSection(sections.about)
+}
+if (window.scrollY > (homeHeight + profileHeight + joinHeight + (aboutHeight * 0.940)) && window.scrollY < (homeHeight + profileHeight + joinHeight + aboutHeight + contactHeight)) {
+activeSection(sections.contact)
+}
+if (window.scrollY > (homeHeight + profileHeight + joinHeight + aboutHeight + contactHeight)) {
+deactivateAllNavLinks()
+}
+});
+
+function triggerProfileStyle() {
+    document.querySelectorAll("._page-section[data-section='PROFILE']").forEach(ele => {
+        ele.classList.add("_page-profile--active")
+    })
+    
+  
+}
+function triggerJoinStyle() {
+    document.querySelectorAll("._page-section[data-section='SIGN']").forEach(ele => {
+        ele.classList.add("_page-join--active")
+    })
+  
+}
+function triggerAboutStyle() {
+    document.querySelectorAll("._page-section[data-section='ABOUT']").forEach(ele => {
+        ele.classList.add("_page-about--active")
+    })
+  
+}
+function triggerContactStyle() {
+    document.querySelectorAll("._page-section[data-section='CONTACT']").forEach(ele => {
+        ele.classList.add("_page-contact--active")
+    })
+  
+}
+
+function lockScroll() {
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = 'hidden';
+    document.body.style.paddingRight = scrollbarWidth + 'px';
+}
+
+function unlockScroll() {
+    document.body.style.overflow = '';
+    document.body.style.paddingRight = '';
+}
+
+function activeSection(sectionName) {
+     let homeHeight = getResult(document.querySelectorAll("._page-section[data-section='HOME']") , n => n.clientHeight)[0];
+    let profileHeight = getResult(document.querySelectorAll("._page-section[data-section='PROFILE']") , n => n.clientHeight)[0];
+    let joinHeight = getResult(document.querySelectorAll("._page-section[data-section='SIGN']") , n => n.clientHeight)[0];
+    let aboutHeight = getResult(document.querySelectorAll("._page-section[data-section='ABOUT']") , n => n.clientHeight)[0] * 2;
+    let contactHeight = getResult(document.querySelectorAll("._page-section[data-section='CONTACT']") , n => n.clientHeight)[0];
+
+if (sectionName == sections.home) {
+ let activate = false;
+    let activeLinks = document.querySelectorAll(".nav-btn--active");
+    if (activeLinks.length > 0 || window.scrollY > window.innerHeight) {
+        activate = true;
+    }
+
+    if (activate) {
+        activeLinks.forEach(ele => {
+        ele.classList.remove("nav-btn--active")
+    })
+ 
+
+    
+        
+    
+}
+}
+else if (sectionName == sections.profile){
+    let activate = false;
+    let profileNavLink = document.querySelectorAll("._section-link");
+     profileNavLink.forEach(ele => {
+        if (ele.getAttribute("data-section") == sections.profile && !ele.classList.contains("nav-btn--active")) {
+            activate = true;
+        }
+       
+    })
+   
+    if (activate) {
+     profileNavLink.forEach(ele => {
+        if (ele.getAttribute("data-section") == sections.profile && !ele.classList.contains("nav-btn--active")) {
+            ele.classList.add("nav-btn--active")
+        }
+        else if (ele.classList.contains("nav-btn--active")) {
+            ele.classList.remove("nav-btn--active")
+        }
+    })
+    
+        
+        document.querySelectorAll("._page-section[data-section='PROFILE']").forEach(ele => {
+            if (!ele.classList.contains("_page-profile--active")) {
+            triggerProfileStyle()
+            aggressiveScroll(homeHeight , 800)
+        }
+    })
+    
+}
+}
+else if (sectionName == sections.join) {
+     let activate = false;
+    let profileNavLink = document.querySelectorAll("._section-link");
+     profileNavLink.forEach(ele => {
+        if (ele.getAttribute("data-section") == sections.join && !ele.classList.contains("nav-btn--active")) {
+            activate = true;
+        }
+       
+    })
+   
+    if (activate) {
+     profileNavLink.forEach(ele => {
+        if (ele.getAttribute("data-section") == sections.join && !ele.classList.contains("nav-btn--active")) {
+            ele.classList.add("nav-btn--active")
+            
+            
+        }
+        else if (ele.classList.contains("nav-btn--active")) {
+            ele.classList.remove("nav-btn--active")
+            
+        }
+    })
+    
+        
+        document.querySelectorAll("._page-section[data-section='SIGN']").forEach(ele => {
+            if (!ele.classList.contains("_page-join--active")) {
+                aggressiveScroll(homeHeight + profileHeight , 600)
+            triggerJoinStyle()
+        }
+    })
+    
+}
+}
+else if (sectionName == sections.about) {
+     let activate = false;
+    let profileNavLink = document.querySelectorAll("._section-link");
+     profileNavLink.forEach(ele => {
+        if (ele.getAttribute("data-section") == sections.about && !ele.classList.contains("nav-btn--active")) {
+            activate = true;
+        }
+       
+    })
+   
+    if (activate) {
+     profileNavLink.forEach(ele => {
+        if (ele.getAttribute("data-section") == sections.about && !ele.classList.contains("nav-btn--active")) {
+            ele.classList.add("nav-btn--active")
+        }
+        else if (ele.classList.contains("nav-btn--active")) {
+            ele.classList.remove("nav-btn--active")
+        }
+    })
+    
+        
+        document.querySelectorAll("._page-section[data-section='ABOUT']").forEach(ele => {
+            if (!ele.classList.contains("_page-about--active")) {
+                aggressiveScroll(homeHeight + profileHeight + joinHeight + joinHeight / 2.5 , 700)
+            triggerAboutStyle()
+        }
+    })
+    
+} 
+}
+else if (sectionName == sections.contact) {
+      let activate = false;
+    let profileNavLink = document.querySelectorAll("._section-link");
+     profileNavLink.forEach(ele => {
+        if (ele.getAttribute("data-section") == sections.contact && !ele.classList.contains("nav-btn--active")) {
+            activate = true;
+        }
+       
+    })
+   
+    if (activate) {
+     profileNavLink.forEach(ele => {
+        if (ele.getAttribute("data-section") == sections.contact && !ele.classList.contains("nav-btn--active")) {
+            ele.classList.add("nav-btn--active")
+        }
+        else if (ele.classList.contains("nav-btn--active")) {
+            ele.classList.remove("nav-btn--active")
+        }
+    })
+    
+        
+        document.querySelectorAll("._page-section[data-section='CONTACT']").forEach(ele => {
+            if (!ele.classList.contains("_page-contact--active")) {
+                aggressiveScroll(homeHeight + profileHeight + joinHeight + (aboutHeight * 0.940)  , 700)
+            triggerContactStyle()
+        }
+    })
+    
+}   
+}
+}
+function removeSectionStyle(sectionName) {
+if (sectionName == sections.profile) {
+    document.querySelectorAll("._page-profile").forEach(ele => {
+         ele.classList.remove("_page-profile--active")
+    })
+}
+else if (sectionName == sections.join) {
+        document.querySelectorAll("._page-join").forEach(ele => {
+         ele.classList.remove("_page-join--active")
+    })
+}
+
+}
+
+function aggressiveScroll(val, duration = 500 , smooth = false) {
+    const start = performance.now();
+lockScroll()
+    function run(now) {
+        window.scrollTo({ top: val , behavior: smooth ? "smooth" : "instant"});
+
+        if (now - start < duration) {
+            requestAnimationFrame(run);
+        }
+        else {
+            unlockScroll()
+        }
+    }
+
+    requestAnimationFrame(run);
+}
+function deactivateAllNavLinks() {
+    document.querySelectorAll("._section-link").forEach(e => e.classList.remove("nav-btn--active"))
+}
     </script>
     <script src="./js/landingpage.js"></script>
 </body>
